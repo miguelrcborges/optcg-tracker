@@ -40,7 +40,7 @@ function BreakdownRow({
     <div className="flex items-center gap-3 py-3">
       <LeaderImage
         leader={leader}
-        className="h-12 w-9 shrink-0 rounded-md"
+        className="w-11 shrink-0 shadow-md shadow-black/40"
         alt=""
       />
       <div className="min-w-0 flex-1">
@@ -264,7 +264,7 @@ export function StatsPage() {
         />
       ) : (
         <div className="space-y-6">
-          <section className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-5 sm:gap-3">
+          <section className="grid grid-cols-2 gap-2 lg:grid-cols-4 sm:gap-3">
             <StatCard
               value={filteredTournaments.length}
               label="Tournaments"
@@ -277,12 +277,6 @@ export function StatsPage() {
               label="Games"
               hint={`${formatPercent(record.gameWinRate)} game win rate`}
             />
-            <StatCard
-              value={record.draws}
-              label="Draws"
-              hint={record.draws === 1 ? 'One tied match' : 'Tied matches'}
-              className="col-span-2 sm:col-span-1"
-            />
           </section>
 
           <section className="panel p-4 sm:p-5">
@@ -293,7 +287,7 @@ export function StatsPage() {
                   Overall
                 </h2>
                 <p className="mt-0.5 text-xs text-mist-500">
-                  {formatPercent(record.matchWinRate)} of decided matches won ·{' '}
+                  {formatPercent(record.matchWinRate)} of matches won ·{' '}
                   {formatPercent(record.gameWinRate)} of games won
                 </p>
               </div>
@@ -309,10 +303,6 @@ export function StatsPage() {
               <span className="inline-flex items-center gap-1.5">
                 <span className="size-2 rounded-full bg-crimson-400" />
                 {record.losses} {record.losses === 1 ? 'loss' : 'losses'}
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <span className="size-2 rounded-full bg-mist-500" />
-                {record.draws} {record.draws === 1 ? 'draw' : 'draws'}
               </span>
             </div>
           </section>
@@ -380,9 +370,9 @@ export function StatsPage() {
           </div>
 
           <p className="px-1 text-[10px] leading-relaxed text-mist-600">
-            Match win rate counts wins ÷ (wins + losses); draws are shown
-            separately. Game win rate counts individual games. Filters apply to
-            the event date, so every round in a filtered event is included.
+            Match win rate counts wins ÷ total matches. Game win rate counts
+            individual games (excluding byes). Filters apply to the event date,
+            so every round in a filtered event is included.
           </p>
         </div>
       )}

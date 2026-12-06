@@ -12,7 +12,7 @@ export type LeaderColor = (typeof LEADER_COLORS)[number];
 export const PLAYER_SIDES = ['me', 'opponent'] as const;
 export type PlayerSide = (typeof PLAYER_SIDES)[number];
 
-export type MatchResult = 'win' | 'loss' | 'draw';
+export type MatchResult = 'win' | 'loss';
 
 export interface Leader {
   id: string;

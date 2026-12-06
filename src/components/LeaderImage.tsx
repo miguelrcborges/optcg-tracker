@@ -9,6 +9,11 @@ interface LeaderImageProps {
   alt?: string;
 }
 
+/**
+ * Renders a One Piece TCG leader card using the physical 63mm × 88mm card
+ * aspect ratio and authentic ~3mm corner radius (4.8% / 3.4%) so card edges,
+ * power, life, and color icons are never cropped.
+ */
 export function LeaderImage({ leader, className = '', style, alt }: LeaderImageProps) {
   const [failed, setFailed] = useState(false);
 
@@ -20,9 +25,9 @@ export function LeaderImage({ leader, className = '', style, alt }: LeaderImageP
 
   return (
     <div
-      className={`relative overflow-hidden bg-ink-800 ${className}`}
+      className={`relative aspect-[63/88] overflow-hidden rounded-[4.8%/3.4%] bg-ink-950 ${className}`}
       style={{
-        background: leader ? leaderGradient(leader.colors) : undefined,
+        background: showFallback && leader ? leaderGradient(leader.colors) : undefined,
         ...style,
       }}
     >
@@ -40,7 +45,7 @@ export function LeaderImage({ leader, className = '', style, alt }: LeaderImageP
           {leader ? leaderInitials(leader.name) : '?'}
         </span>
       )}
-      <span className="pointer-events-none absolute inset-0 rounded-[inherit] ring-1 ring-inset ring-white/10" />
+      <span className="pointer-events-none absolute inset-0 rounded-[inherit] ring-1 ring-inset ring-white/15" />
     </div>
   );
 }

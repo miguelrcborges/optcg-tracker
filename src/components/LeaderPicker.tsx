@@ -60,7 +60,7 @@ function LeaderOption({
     >
       <LeaderImage
         leader={leader}
-        className="h-14 w-10 shrink-0 rounded-md"
+        className="w-10 shrink-0 shadow-sm shadow-black/40"
         alt=""
       />
       <span className="min-w-0 flex-1">
@@ -192,11 +192,11 @@ export function LeaderPicker({
         {selected ? (
           <LeaderImage
             leader={selected}
-            className="h-16 w-11 shrink-0 rounded-lg"
+            className="w-11 shrink-0 shadow-md shadow-black/40"
             alt=""
           />
         ) : (
-          <span className="flex h-16 w-11 shrink-0 items-center justify-center rounded-lg border border-dashed border-white/15 bg-white/[0.02] text-mist-500">
+          <span className="flex aspect-[63/88] w-11 shrink-0 items-center justify-center rounded-[4.8%/3.4%] border border-dashed border-white/15 bg-white/[0.02] text-mist-500">
             <Search className="size-4" />
           </span>
         )}

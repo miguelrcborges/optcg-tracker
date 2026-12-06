@@ -11,10 +11,11 @@ import { useData } from '../context/DataContext';
 import { formatEventDate } from '../lib/dates';
 import { formatPercent, formatRecord, summarize } from '../lib/stats';
 import { leaderGradient } from '../lib/leaders';
-import { formatPlacing, getPlacingTone, placingToneClass } from '../lib/placing';
+import { formatOrdinal, getPlacingTone } from '../lib/placing';
 import { EmptyState } from '../components/EmptyState';
 import { ColorDots, LeaderImage } from '../components/LeaderImage';
 import { PageHeader } from '../components/PageHeader';
+import { PlacingDisplay } from '../components/PlacingBadge';
 import { RecordBar } from '../components/ResultBadge';
 import { StatCard } from '../components/StatCard';
 
@@ -45,19 +46,37 @@ export function TournamentsPage() {
 
   const careerRecord = useMemo(() => summarize(data.matches), [data.matches]);
 
-  const bestPlacing = useMemo(() => {
+  const bestFinish = useMemo(() => {
     let best: { placing: number; playerCount?: number } | null = null;
     for (const tournament of data.tournaments) {
       if (tournament.placing === undefined) continue;
-      if (!best || tournament.placing < best.placing) {
+      const isBetter =
+        !best ||
+        tournament.placing < best.placing ||
+        (tournament.placing === best.placing &&
+          (tournament.playerCount ?? 0) > (best.playerCount ?? 0));
+      if (isBetter) {
         best = {
           placing: tournament.placing,
           playerCount: tournament.playerCount,
         };
       }
     }
-    return best ? formatPlacing(best.placing, best.playerCount) : null;
+    return best;
   }, [data.tournaments]);
+
+  const bestFinishTone = bestFinish
+    ? getPlacingTone(bestFinish.placing, bestFinish.playerCount)
+    : 'neutral';
+
+  const bestFinishValueClass =
+    bestFinishTone === 'gold'
+      ? 'text-gold-200'
+      : bestFinishTone === 'silver'
+        ? 'text-silver-200'
+        : bestFinishTone === 'bronze'
+          ? 'text-bronze-200'
+          : 'text-mist-100';
 
   return (
     <div>
@@ -103,9 +122,26 @@ export function TournamentsPage() {
               label="Match win rate"
             />
             <StatCard
-              value={bestPlacing ?? '—'}
+              value={
+                bestFinish ? (
+                  <span className={`inline-flex items-baseline gap-1 ${bestFinishValueClass}`}>
+                    <span>{formatOrdinal(bestFinish.placing)}</span>
+                    {bestFinish.playerCount !== undefined ? (
+                      <span className="text-base font-medium opacity-55">
+                        /{bestFinish.playerCount}
+                      </span>
+                    ) : null}
+                  </span>
+                ) : (
+                  '—'
+                )
+              }
               label="Best finish"
-              hint={bestPlacing ? 'Across logged events' : 'Add placing on an event'}
+              hint={
+                bestFinish
+                  ? 'Across logged events'
+                  : 'Add placing on an event'
+              }
             />
           </section>
 
@@ -114,13 +150,6 @@ export function TournamentsPage() {
               const matches = matchesByTournament.get(tournament.id) ?? [];
               const record = summarize(matches);
               const leader = leaderMap.get(tournament.leaderId);
-              const placing = formatPlacing(
-                tournament.placing,
-                tournament.playerCount,
-              );
-              const placingTone = placingToneClass(
-                getPlacingTone(tournament.placing, tournament.playerCount),
-              );
               const accentGradient = leader
                 ? leaderGradient(leader.colors)
                 : undefined;
@@ -140,10 +169,10 @@ export function TournamentsPage() {
                     className="pointer-events-none absolute -right-10 -top-16 size-48 rounded-full opacity-[0.08] blur-2xl transition group-hover:opacity-[0.14]"
                     style={{ background: accentGradient }}
                   />
-                  <div className="relative flex gap-4">
+                  <div className="relative flex items-start gap-4">
                     <LeaderImage
                       leader={leader}
-                      className="h-28 w-20 shrink-0 rounded-xl shadow-lg shadow-black/40"
+                      className="w-[5.25rem] shrink-0 shadow-lg shadow-black/45"
                       alt=""
                     />
                     <div className="min-w-0 flex-1">
@@ -156,7 +185,15 @@ export function TournamentsPage() {
                             {tournament.name}
                           </h2>
                         </div>
-                        <ChevronRight className="mt-1 size-4 shrink-0 text-mist-600 transition group-hover:translate-x-0.5 group-hover:text-mist-300" />
+                        {tournament.placing !== undefined ? (
+                          <PlacingDisplay
+                            placing={tournament.placing}
+                            playerCount={tournament.playerCount}
+                            variant="compact"
+                          />
+                        ) : (
+                          <ChevronRight className="mt-1 size-4 shrink-0 text-mist-600 transition group-hover:translate-x-0.5 group-hover:text-mist-300" />
+                        )}
                       </div>
 
                       <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-mist-500">
@@ -172,7 +209,7 @@ export function TournamentsPage() {
                         ) : null}
                       </div>
 
-                      <div className="mt-3 flex flex-wrap items-center gap-x-2.5 gap-y-1.5">
+                      <div className="mt-3 flex items-baseline gap-2">
                         {record.matches > 0 ? (
                           <span className="text-sm font-bold tabular-nums text-mist-100">
                             {formatRecord(record)}
@@ -181,12 +218,9 @@ export function TournamentsPage() {
                         <span className="whitespace-nowrap text-[11px] text-mist-500">
                           {record.matches} round{record.matches === 1 ? '' : 's'}
                         </span>
-                        {placing ? (
-                          <span
-                            className={`chip ml-auto font-semibold ${placingTone}`}
-                          >
-                            <Trophy className="size-3 shrink-0" />
-                            {placing}
+                        {record.matches > 0 ? (
+                          <span className="ml-auto shrink-0 text-[11px] tabular-nums text-mist-500">
+                            {record.gamesWon}–{record.gamesLost} games
                           </span>
                         ) : null}
                       </div>
@@ -207,11 +241,6 @@ export function TournamentsPage() {
                             </span>
                           ) : null}
                         </span>
-                        {record.matches > 0 ? (
-                          <span className="shrink-0 tabular-nums text-mist-500">
-                            {record.gamesWon}–{record.gamesLost} games
-                          </span>
-                        ) : null}
                       </div>
                     </div>
                   </div>

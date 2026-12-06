@@ -25,11 +25,12 @@ import { PageHeader } from '../components/PageHeader';
 import { SegmentedControl } from '../components/SegmentedControl';
 
 const QUICK_SCORES = [
+  { label: '1–0', my: 1, opponent: 0 },
+  { label: '0–1', my: 0, opponent: 1 },
   { label: '2–0', my: 2, opponent: 0 },
   { label: '2–1', my: 2, opponent: 1 },
   { label: '1–2', my: 1, opponent: 2 },
   { label: '0–2', my: 0, opponent: 2 },
-  { label: 'Draw', my: 1, opponent: 1 },
 ];
 
 function ScoreStepper({
@@ -136,6 +137,7 @@ export function MatchFormPage() {
     opponent?: string;
     dice?: string;
     first?: string;
+    score?: string;
   }>({});
 
   if (!tournament) {
@@ -170,6 +172,7 @@ export function MatchFormPage() {
     ? leaderMap.get(opponentLeaderId)
     : null;
   const yourLeader = leaderMap.get(tournament.leaderId);
+  const isTiedScore = !isBye && myGameWins === opponentGameWins;
   const previewResult = isBye
     ? 'win'
     : getMatchResult({ myGameWins, opponentGameWins });
@@ -224,12 +227,22 @@ export function MatchFormPage() {
       if (!firstPlayer) {
         nextErrors.first = 'Who played first?';
       }
+      if (myGameWins === opponentGameWins) {
+        nextErrors.score =
+          myGameWins === 0
+            ? 'Enter the game score.'
+            : 'Rounds cannot end in a tie. Enter a decisive score.';
+      }
     }
 
     setErrors(nextErrors);
     if (
       Object.keys(nextErrors).length > 0 ||
-      (!isBye && (!opponentLeaderId || !diceWinner || !firstPlayer))
+      (!isBye &&
+        (!opponentLeaderId ||
+          !diceWinner ||
+          !firstPlayer ||
+          myGameWins === opponentGameWins))
     ) {
       return;
     }
@@ -289,7 +302,7 @@ export function MatchFormPage() {
       <div className="panel mb-3 flex items-center gap-3 p-3">
         <LeaderImage
           leader={yourLeader}
-          className="h-16 w-11 shrink-0 rounded-lg"
+          className="w-11 shrink-0 shadow-md shadow-black/40"
           alt=""
         />
         <div className="min-w-0 flex-1">
@@ -303,10 +316,10 @@ export function MatchFormPage() {
         </div>
         {opponent ? (
           <>
-            <span className="font-display text-lg text-mist-600">vs</span>
+            <span className="text-xs font-semibold uppercase tracking-widest text-mist-600">vs</span>
             <LeaderImage
               leader={opponent}
-              className="h-16 w-11 shrink-0 rounded-lg"
+              className="w-11 shrink-0 shadow-md shadow-black/40"
               alt=""
             />
           </>
@@ -459,12 +472,14 @@ export function MatchFormPage() {
                     <span className="section-title">Game score</span>
                   </div>
                   <span
-                    className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.12em] ${resultToneClass(
-                      previewResult,
-                    )}`}
+                    className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.12em] ${
+                      isTiedScore
+                        ? 'border-white/12 bg-white/[0.04] text-mist-400'
+                        : resultToneClass(previewResult)
+                    }`}
                   >
-                    {myGameWins === 0 && opponentGameWins === 0 ? (
-                      'Enter games'
+                    {isTiedScore ? (
+                      myGameWins === 0 ? 'Enter score' : 'No ties'
                     ) : (
                       <>
                         <Check className="size-3" />
@@ -486,6 +501,7 @@ export function MatchFormPage() {
                         onClick={() => {
                           setMyGameWins(score.my);
                           setOpponentGameWins(score.opponent);
+                          setErrors((current) => ({ ...current, score: undefined }));
                         }}
                         className={`rounded-lg border px-3 py-1.5 text-xs font-semibold transition ${
                           active
@@ -503,16 +519,25 @@ export function MatchFormPage() {
                   <ScoreStepper
                     label="Your games"
                     value={myGameWins}
-                    onChange={setMyGameWins}
+                    onChange={(value) => {
+                      setMyGameWins(value);
+                      setErrors((current) => ({ ...current, score: undefined }));
+                    }}
                     tone="you"
                   />
                   <ScoreStepper
                     label="Opponent games"
                     value={opponentGameWins}
-                    onChange={setOpponentGameWins}
+                    onChange={(value) => {
+                      setOpponentGameWins(value);
+                      setErrors((current) => ({ ...current, score: undefined }));
+                    }}
                     tone="opponent"
                   />
                 </div>
+                {errors.score ? (
+                  <p className="mt-2 text-xs text-crimson-300">{errors.score}</p>
+                ) : null}
               </div>
             </>
           )}

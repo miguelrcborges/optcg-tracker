@@ -7,7 +7,7 @@ Built as an installable PWA with a mobile-first UI. No account, no server, no sy
 ## Features
 
 - **Tournaments** — name, date, format, location, final placing with total players, notes, and the leader you registered.
-- **Rounds** — opponent leader, optional opponent name, round number, who won the dice, who played first, game score (2–1, 2–0, draws), and notes. A **bye win** toggle logs a round with no opponent, dice, or game score; it counts as a match win and adds no games.
+- **Rounds** — opponent leader, optional opponent name, round number, who won the dice, who played first, decisive game score (`1–0`, `2–1`, `2–0`, etc.), and notes. A **bye win** toggle logs a round with no opponent, dice, or game score; it counts as a match win and adds no games.
 - **Full leader search** — 154 bundled leaders (every released OP/ST/EB/promo leader through OP-18 and EB-05, plus officially revealed ST-37, ST-38, and EB-06 leaders), searchable by name, card ID, set code, or colour, with colour and "New & revealed" filters plus recently used leaders. Missing something? Add a custom leader.
 - **Stats** — match and game win rates, matchup breakdown by opposing leader, results by your leader, and dice/turn-order splits. Filter by period and by your leader.
 - **Backups** — export everything to JSON, import it back with a preview, or clear the ledger.
@@ -52,7 +52,7 @@ The site will be published at `https://<user>.github.io/<repo>/`. No base-path c
 | `bun run test` | Run the Vitest unit tests. |
 | `bun run leaders` | Regenerate `src/data/leaders.json` from the public OPTCG API (needs network). |
 | `bun run icons` | Rebuild the PNG PWA icons from the SVG sources. |
-| `bun run test:e2e` | Playwright smoke test. Start `bun run dev --port 4173` first. |
+| `bun run test:e2e` | Playwright E2E smoke test with assertions (auto-starts `vite preview` if `:4173` is not running). |
 | `bun run test:qa` | Playwright visual/behaviour QA pass with screenshots. |
 
 The Playwright scripts are developer tools. Install the browser once with `bunx playwright install chromium` if you want to run them. `scripts/pwa-check.ts` (run with `bun run scripts/pwa-check.ts` against `bun run preview`) verifies the service worker, offline shell, and leader-art cache.
@@ -61,7 +61,7 @@ The Playwright scripts are developer tools. Install the browser once with `bunx 
 
 - Storage key: `grand-line-ledger:data:v1`.
 - Data shape: `{ version: 1, tournaments, matches, customLeaders }`.
-- A match result is derived from the game score: more games won = win, fewer = loss, equal = draw. There is no separate result field, so the score is the single source of truth.
+- A match result is derived from the game score: more games won = win, fewer = loss (tied rounds are not allowed). There is no separate result field, so the score is the single source of truth.
 - The leader is set per tournament and inherited by its rounds.
 - Importing a backup replaces the current ledger. Export first if you need a copy.
 - Clearing site data deletes the ledger; keep a JSON backup somewhere safe.

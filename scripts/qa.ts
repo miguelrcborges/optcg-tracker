@@ -68,7 +68,7 @@ const seed = {
       diceWinner: 'me',
       firstPlayer: 'opponent',
       myGameWins: 1,
-      opponentGameWins: 1,
+      opponentGameWins: 0,
       createdAt: now,
       updatedAt: now,
     },

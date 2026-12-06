@@ -4,7 +4,6 @@ export interface MatchRecord {
   matches: number;
   wins: number;
   losses: number;
-  draws: number;
   gamesWon: number;
   gamesLost: number;
   matchWinRate: number | null;
@@ -16,7 +15,6 @@ export function emptyRecord(): MatchRecord {
     matches: 0,
     wins: 0,
     losses: 0,
-    draws: 0,
     gamesWon: 0,
     gamesLost: 0,
     matchWinRate: null,
@@ -28,9 +26,8 @@ export function getMatchResult(
   match: Pick<Match, 'myGameWins' | 'opponentGameWins' | 'isBye'>,
 ): MatchResult {
   if (match.isBye) return 'win';
-  if (match.myGameWins > match.opponentGameWins) return 'win';
-  if (match.myGameWins < match.opponentGameWins) return 'loss';
-  return 'draw';
+  // One Piece TCG rounds cannot end in a draw (time-out is a double loss).
+  return match.myGameWins > match.opponentGameWins ? 'win' : 'loss';
 }
 
 function rate(numerator: number, denominator: number): number | null {
@@ -48,16 +45,10 @@ export function summarize(matches: Match[]): MatchRecord {
       record.gamesLost += match.opponentGameWins;
     }
 
-    switch (getMatchResult(match)) {
-      case 'win':
-        record.wins += 1;
-        break;
-      case 'loss':
-        record.losses += 1;
-        break;
-      case 'draw':
-        record.draws += 1;
-        break;
+    if (getMatchResult(match) === 'win') {
+      record.wins += 1;
+    } else {
+      record.losses += 1;
     }
   }
 
@@ -91,9 +82,6 @@ export function groupSummary<T>(
 }
 
 export function formatRecord(record: MatchRecord): string {
-  if (record.draws > 0) {
-    return `${record.wins}–${record.losses}–${record.draws}`;
-  }
   return `${record.wins}–${record.losses}`;
 }
 
@@ -103,25 +91,13 @@ export function formatPercent(value: number | null): string {
 }
 
 export function resultLabel(result: MatchResult): string {
-  switch (result) {
-    case 'win':
-      return 'Win';
-    case 'loss':
-      return 'Loss';
-    case 'draw':
-      return 'Draw';
-  }
+  return result === 'win' ? 'Win' : 'Loss';
 }
 
 export function resultToneClass(result: MatchResult): string {
-  switch (result) {
-    case 'win':
-      return 'border-emerald-400/35 bg-emerald-400/12 text-emerald-300';
-    case 'loss':
-      return 'border-crimson-400/35 bg-crimson-400/12 text-crimson-300';
-    case 'draw':
-      return 'border-white/15 bg-white/5 text-mist-300';
-  }
+  return result === 'win'
+    ? 'border-emerald-400/35 bg-emerald-400/12 text-emerald-300'
+    : 'border-crimson-400/35 bg-crimson-400/12 text-crimson-300';
 }
 
 export function sortByRound(matches: Match[]): Match[] {

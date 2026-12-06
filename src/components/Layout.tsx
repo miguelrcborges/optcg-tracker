@@ -84,7 +84,7 @@ export function Layout() {
       <header className="sticky top-0 z-40 border-b border-gold-400/[0.1] bg-ink-950/82 backdrop-blur-xl">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
           <Link to="/" className="group flex items-center gap-3">
-            <BrandMark className="size-9 shrink-0 rounded-xl shadow-[0_8px_22px_-8px_rgba(231,183,95,0.45)] transition duration-200 group-hover:scale-[1.04]" />
+            <BrandMark className="size-9 shrink-0 drop-shadow-[0_6px_14px_rgba(231,183,95,0.28)] transition duration-200 group-hover:scale-[1.04]" />
             <span className="leading-none">
               <span className="block font-display text-[1.35rem] tracking-wide text-mist-100 transition group-hover:text-gold-200">
                 Grand Line Ledger

@@ -27,16 +27,18 @@ function match(overrides: Partial<Match> = {}): Match {
 }
 
 describe('getMatchResult', () => {
-  it('derives win, loss and draw from game scores', () => {
+  it('derives win or loss from game scores (no ties)', () => {
     expect(getMatchResult({ myGameWins: 2, opponentGameWins: 1 })).toBe('win');
+    expect(getMatchResult({ myGameWins: 1, opponentGameWins: 0 })).toBe('win');
     expect(getMatchResult({ myGameWins: 0, opponentGameWins: 2 })).toBe('loss');
-    expect(getMatchResult({ myGameWins: 1, opponentGameWins: 1 })).toBe('draw');
+    // Legacy equal scores resolve to loss (double-loss rule in OPTCG).
+    expect(getMatchResult({ myGameWins: 1, opponentGameWins: 1 })).toBe('loss');
   });
 
   it('treats a bye as a win regardless of score', () => {
-    expect(getMatchResult({ myGameWins: 0, opponentGameWins: 0, isBye: true })).toBe(
-      'win',
-    );
+    expect(
+      getMatchResult({ myGameWins: 0, opponentGameWins: 0, isBye: true }),
+    ).toBe('win');
   });
 });
 
@@ -45,17 +47,16 @@ describe('summarize', () => {
     const record = summarize([
       match({ id: 'a', myGameWins: 2, opponentGameWins: 0 }),
       match({ id: 'b', myGameWins: 1, opponentGameWins: 2 }),
-      match({ id: 'c', myGameWins: 1, opponentGameWins: 1 }),
+      match({ id: 'c', myGameWins: 1, opponentGameWins: 0 }),
     ]);
 
     expect(record.matches).toBe(3);
-    expect(record.wins).toBe(1);
+    expect(record.wins).toBe(2);
     expect(record.losses).toBe(1);
-    expect(record.draws).toBe(1);
     expect(record.gamesWon).toBe(4);
-    expect(record.gamesLost).toBe(3);
-    expect(record.matchWinRate).toBe(0.5);
-    expect(record.gameWinRate).toBeCloseTo(4 / 7);
+    expect(record.gamesLost).toBe(2);
+    expect(record.matchWinRate).toBeCloseTo(2 / 3);
+    expect(record.gameWinRate).toBeCloseTo(4 / 6);
   });
 
   it('returns null rates when there is nothing to divide by', () => {
@@ -100,16 +101,16 @@ describe('groupSummary', () => {
 });
 
 describe('formatting helpers', () => {
-  it('omits draws when there are none', () => {
+  it('formats win-loss records', () => {
     expect(formatRecord(summarize([match()]))).toBe('1–0');
     expect(
       formatRecord(
         summarize([
           match({ id: 'a' }),
-          match({ id: 'b', myGameWins: 1, opponentGameWins: 1 }),
+          match({ id: 'b', myGameWins: 0, opponentGameWins: 2 }),
         ]),
       ),
-    ).toBe('1–0–1');
+    ).toBe('1–1');
   });
 
   it('formats percentages and empty rates', () => {
