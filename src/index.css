@@ -69,10 +69,13 @@
     margin: 0;
     background-color: var(--color-ink-950);
     background-image:
-      radial-gradient(65% 45% at 50% -12%, rgba(200, 69, 69, 0.14), transparent 68%),
-      radial-gradient(35% 35% at 100% 6%, rgba(231, 183, 95, 0.07), transparent 70%),
-      radial-gradient(40% 35% at 0% 50%, rgba(79, 143, 216, 0.05), transparent 70%),
-      linear-gradient(180deg, #070c15 0%, #080d16 42%, #060a11 100%);
+      radial-gradient(60% 42% at 50% -10%, rgba(217, 93, 93, 0.14), transparent 66%),
+      radial-gradient(38% 36% at 96% 4%, rgba(231, 183, 95, 0.09), transparent 70%),
+      radial-gradient(40% 35% at 0% 55%, rgba(79, 143, 216, 0.06), transparent 70%),
+      linear-gradient(rgba(231, 183, 95, 0.022) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(231, 183, 95, 0.022) 1px, transparent 1px),
+      linear-gradient(180deg, #070d18 0%, #080d16 44%, #050910 100%);
+    background-size: auto, auto, auto, 72px 72px, 72px 72px, auto;
     background-attachment: fixed;
     color: var(--color-mist-100);
     font-family: var(--font-sans);
@@ -115,11 +118,11 @@
 
 @layer components {
   .panel {
-    @apply rounded-2xl border border-white/[0.07] bg-ink-900/75 shadow-[0_18px_50px_-28px_rgba(0,0,0,0.95)] backdrop-blur-sm;
+    @apply rounded-2xl border border-white/[0.08] bg-ink-900/80 shadow-[0_18px_50px_-28px_rgba(0,0,0,0.95),inset_0_1px_0_rgba(255,255,255,0.04)] backdrop-blur-sm;
   }
 
   .panel-raised {
-    @apply rounded-2xl border border-white/[0.09] bg-ink-850/90 shadow-[0_24px_70px_-32px_rgba(0,0,0,1)] backdrop-blur-md;
+    @apply rounded-2xl border border-white/[0.1] bg-ink-850/90 shadow-[0_24px_70px_-32px_rgba(0,0,0,1),inset_0_1px_0_rgba(244,213,141,0.08)] backdrop-blur-md;
   }
 
   .label {
@@ -143,7 +146,7 @@
   }
 
   .btn-primary {
-    @apply bg-gradient-to-b from-gold-300 to-gold-500 px-4 py-2.5 text-ink-950 shadow-lg shadow-gold-500/10 hover:from-gold-200 hover:to-gold-400;
+    @apply bg-gradient-to-b from-gold-300 via-gold-400 to-gold-500 px-4 py-2.5 text-ink-950 shadow-[0_10px_28px_-10px_rgba(231,183,95,0.45),inset_0_1px_0_rgba(255,255,255,0.4)] hover:from-gold-200 hover:via-gold-300 hover:to-gold-400;
   }
 
   .btn-secondary {
@@ -166,12 +169,16 @@
     @apply inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-white/10 bg-white/[0.04] px-2.5 py-1 text-[11px] font-medium text-mist-400;
   }
 
+  .badge-revealed {
+    @apply inline-flex items-center rounded-full border border-gold-400/35 bg-gold-400/12 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-[0.12em] text-gold-300;
+  }
+
   .section-title {
     @apply text-[11px] font-semibold uppercase tracking-[0.18em] text-mist-500;
   }
 
   .stat-value {
-    @apply font-display text-3xl leading-none text-mist-100;
+    @apply text-2xl font-bold leading-none tracking-tight text-mist-100 sm:text-[1.75rem];
   }
 
   .stat-label {

@@ -60,12 +60,14 @@ export function ColorDots({ colors }: { colors: Leader['colors'] }) {
 }
 
 export function LeaderMeta({ leader }: { leader: Leader }) {
+  const code = leader.custom ? 'CUSTOM' : leader.id || leader.setCode;
   return (
-    <span className="flex items-center gap-1.5 text-[11px] text-mist-500">
+    <span className="flex flex-wrap items-center gap-1.5 text-[11px] text-mist-500">
       <ColorDots colors={leader.colors} />
-      <span>{leader.setCode || 'CUSTOM'}</span>
+      <span className="font-medium text-mist-400">{code}</span>
       <span className="text-mist-600">·</span>
       <span>{leader.colors.join('/')}</span>
+      {leader.revealed ? <span className="badge-revealed">Revealed</span> : null}
     </span>
   );
 }

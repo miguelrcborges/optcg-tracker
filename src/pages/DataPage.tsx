@@ -126,7 +126,7 @@ export function DataPage() {
           <div className="flex size-10 items-center justify-center rounded-xl border border-gold-400/20 bg-gold-400/10 text-gold-300">
             <Download className="size-5" />
           </div>
-          <h2 className="mt-4 font-display text-2xl text-mist-100">Export backup</h2>
+          <h2 className="mt-4 text-lg font-semibold tracking-tight text-mist-100">Export backup</h2>
           <p className="mt-1 text-sm leading-relaxed text-mist-400">
             Download every tournament, round, note, and custom leader as a
             single JSON file.
@@ -148,7 +148,7 @@ export function DataPage() {
           <div className="flex size-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-mist-200">
             <Upload className="size-5" />
           </div>
-          <h2 className="mt-4 font-display text-2xl text-mist-100">Import backup</h2>
+          <h2 className="mt-4 text-lg font-semibold tracking-tight text-mist-100">Import backup</h2>
           <p className="mt-1 text-sm leading-relaxed text-mist-400">
             Load a Grand Line Ledger backup. Importing replaces everything
             currently in this browser, so export first if you need a copy.
@@ -180,7 +180,7 @@ export function DataPage() {
         <div className="flex items-start gap-3">
           <Smartphone className="mt-0.5 size-5 shrink-0 text-gold-400/80" />
           <div className="flex-1">
-            <h2 className="font-display text-2xl text-mist-100">Install on your phone</h2>
+            <h2 className="text-lg font-semibold tracking-tight text-mist-100">Install on your phone</h2>
             <p className="mt-1 text-sm leading-relaxed text-mist-400">
               This app is a PWA. Install it for a home-screen icon, offline app
               shell, and cached leader art. On iPhone use Safari’s Share menu →
@@ -213,7 +213,7 @@ export function DataPage() {
         <div className="flex items-start gap-3">
           <Info className="mt-0.5 size-5 shrink-0 text-mist-400" />
           <div>
-            <h2 className="font-display text-2xl text-mist-100">About this ledger</h2>
+            <h2 className="text-lg font-semibold tracking-tight text-mist-100">About this ledger</h2>
             <p className="mt-1 max-w-2xl text-sm leading-relaxed text-mist-400">
               Grand Line Ledger stores data only in this browser using local
               storage. There is no account and no cloud sync. If you clear site
@@ -236,7 +236,7 @@ export function DataPage() {
       </section>
 
       <section className="mt-4 rounded-2xl border border-crimson-400/20 bg-crimson-950/25 p-5">
-        <h2 className="flex items-center gap-2 font-display text-2xl text-crimson-200">
+        <h2 className="flex items-center gap-2 text-lg font-semibold tracking-tight text-crimson-200">
           <Trash2 className="size-4" />
           Danger zone
         </h2>
@@ -293,7 +293,7 @@ export function DataPage() {
           <div className="space-y-4">
             <dl className="grid grid-cols-3 gap-2">
               <div className="rounded-xl border border-white/[0.07] bg-white/[0.03] p-3 text-center">
-                <dd className="font-display text-2xl text-mist-100">
+                <dd className="text-2xl font-bold tabular-nums text-mist-100">
                   {pendingImport.data.tournaments.length}
                 </dd>
                 <dt className="mt-1 text-[10px] uppercase tracking-[0.1em] text-mist-500">
@@ -301,7 +301,7 @@ export function DataPage() {
                 </dt>
               </div>
               <div className="rounded-xl border border-white/[0.07] bg-white/[0.03] p-3 text-center">
-                <dd className="font-display text-2xl text-mist-100">
+                <dd className="text-2xl font-bold tabular-nums text-mist-100">
                   {pendingImport.data.matches.length}
                 </dd>
                 <dt className="mt-1 text-[10px] uppercase tracking-[0.1em] text-mist-500">
@@ -309,7 +309,7 @@ export function DataPage() {
                 </dt>
               </div>
               <div className="rounded-xl border border-white/[0.07] bg-white/[0.03] p-3 text-center">
-                <dd className="font-display text-2xl text-mist-100">
+                <dd className="text-2xl font-bold tabular-nums text-mist-100">
                   {pendingImport.data.customLeaders.length}
                 </dd>
                 <dt className="mt-1 text-[10px] uppercase tracking-[0.1em] text-mist-500">

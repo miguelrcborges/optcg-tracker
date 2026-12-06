@@ -23,6 +23,8 @@ export interface Leader {
   setCode: string;
   imageUrl: string;
   custom?: boolean;
+  /** Officially revealed upcoming leader not yet widely released. */
+  revealed?: boolean;
 }
 
 export interface Tournament {

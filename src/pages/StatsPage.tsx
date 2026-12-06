@@ -214,11 +214,16 @@ export function StatsPage() {
               onChange={(event) => setLeaderFilter(event.target.value)}
             >
               <option value="all">All leaders</option>
-              {usedLeaderIds.map((id) => (
-                <option key={id} value={id}>
-                  {leaderMap.get(id)?.name ?? 'Unknown leader'}
-                </option>
-              ))}
+              {usedLeaderIds.map((id) => {
+                const leader = leaderMap.get(id);
+                return (
+                  <option key={id} value={id}>
+                    {leader
+                      ? `${leader.name} (${leader.setCode || 'Custom'})`
+                      : 'Unknown leader'}
+                  </option>
+                );
+              })}
             </select>
           </div>
 
@@ -276,13 +281,14 @@ export function StatsPage() {
               value={record.draws}
               label="Draws"
               hint={record.draws === 1 ? 'One tied match' : 'Tied matches'}
+              className="col-span-2 sm:col-span-1"
             />
           </section>
 
           <section className="panel p-4 sm:p-5">
             <div className="flex items-center justify-between gap-3">
               <div>
-                <h2 className="flex items-center gap-2 font-display text-2xl text-mist-100">
+                <h2 className="flex items-center gap-2 text-lg font-semibold tracking-tight text-mist-100">
                   <Target className="size-4 text-gold-400/80" />
                   Overall
                 </h2>
@@ -298,15 +304,15 @@ export function StatsPage() {
             <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-[11px] text-mist-500">
               <span className="inline-flex items-center gap-1.5">
                 <span className="size-2 rounded-full bg-emerald-400" />
-                {record.wins} wins
+                {record.wins} {record.wins === 1 ? 'win' : 'wins'}
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <span className="size-2 rounded-full bg-crimson-400" />
-                {record.losses} losses
+                {record.losses} {record.losses === 1 ? 'loss' : 'losses'}
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <span className="size-2 rounded-full bg-mist-500" />
-                {record.draws} draws
+                {record.draws} {record.draws === 1 ? 'draw' : 'draws'}
               </span>
             </div>
           </section>
@@ -314,7 +320,7 @@ export function StatsPage() {
           <section className="panel p-4 sm:p-5">
             <div className="flex items-end justify-between gap-3">
               <div>
-                <h2 className="flex items-center gap-2 font-display text-2xl text-mist-100">
+                <h2 className="flex items-center gap-2 text-lg font-semibold tracking-tight text-mist-100">
                   <Swords className="size-4 text-gold-400/80" />
                   Matchups
                 </h2>
@@ -340,7 +346,7 @@ export function StatsPage() {
 
           <div className="grid gap-4 lg:grid-cols-2">
             <section className="panel p-4 sm:p-5">
-              <h2 className="flex items-center gap-2 font-display text-2xl text-mist-100">
+              <h2 className="flex items-center gap-2 text-lg font-semibold tracking-tight text-mist-100">
                 <Dices className="size-4 text-gold-400/80" />
                 Dice &amp; turn order
               </h2>
@@ -356,7 +362,7 @@ export function StatsPage() {
             </section>
 
             <section className="panel p-4 sm:p-5">
-              <h2 className="font-display text-2xl text-mist-100">By your leader</h2>
+              <h2 className="text-lg font-semibold tracking-tight text-mist-100">By your leader</h2>
               <p className="mt-0.5 text-xs text-mist-500">
                 Events grouped by the leader you registered.
               </p>

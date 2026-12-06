@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Check, ChevronRight, Plus, Search, Sparkles } from 'lucide-react';
+import { Check, ChevronRight, Plus, Search, Sparkles, X } from 'lucide-react';
 import type { LeaderColor } from '../types';
 import { LEADER_COLORS } from '../types';
 import { useData } from '../context/DataContext';
@@ -7,6 +7,7 @@ import { useToast } from '../context/ToastContext';
 import {
   COLOR_HEX,
   collectRecentLeaderIds,
+  isNewLeader,
   leaderMatchesQuery,
 } from '../lib/leaders';
 import { LeaderImage, LeaderMeta } from './LeaderImage';
@@ -21,7 +22,7 @@ interface LeaderPickerProps {
   hint?: string;
 }
 
-type ColorFilter = LeaderColor | 'All';
+type ColorFilter = LeaderColor | 'All' | 'New';
 
 function LeaderOption({
   leaderId,
@@ -104,10 +105,20 @@ export function LeaderPicker({
       leaders.filter(
         (leader) =>
           leader.id !== excludeId &&
-          (colorFilter === 'All' || leader.colors.includes(colorFilter)) &&
+          (colorFilter === 'All' ||
+            (colorFilter === 'New'
+              ? isNewLeader(leader)
+              : leader.colors.includes(colorFilter))) &&
           leaderMatchesQuery(leader, query),
       ),
     [leaders, excludeId, colorFilter, query],
+  );
+
+  const newLeaderCount = useMemo(
+    () =>
+      leaders.filter((leader) => leader.id !== excludeId && isNewLeader(leader))
+        .length,
+    [leaders, excludeId],
   );
 
   const recentIds = useMemo(
@@ -316,45 +327,68 @@ export function LeaderPicker({
               <Search className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-mist-500" />
               <input
                 ref={searchRef}
-                className="field pl-10"
+                className="field pl-10 pr-10"
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
-                placeholder="Search leaders…"
+                placeholder="Search by name, card ID (OP18, ST38), or color…"
                 aria-label="Search leaders"
               />
+              {query ? (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setQuery('');
+                    searchRef.current?.focus();
+                  }}
+                  className="absolute right-2.5 top-1/2 flex size-6 -translate-y-1/2 items-center justify-center rounded-md text-mist-500 transition hover:bg-white/10 hover:text-mist-200"
+                  aria-label="Clear search"
+                >
+                  <X className="size-3.5" />
+                </button>
+              ) : null}
             </div>
 
             <div className="scrollbar-none -mx-1 flex gap-2 overflow-x-auto px-1 pb-1">
-              {(['All', ...LEADER_COLORS] as ColorFilter[]).map((color) => {
-                const active = colorFilter === color;
-                return (
-                  <button
-                    key={color}
-                    type="button"
-                    onClick={() => setColorFilter(color)}
-                    className={`shrink-0 rounded-full border px-3 py-1.5 text-[11px] font-semibold transition ${
-                      active
-                        ? 'border-gold-400/50 bg-gold-400/10 text-gold-200'
-                        : 'border-white/10 bg-white/[0.03] text-mist-400 hover:border-white/20 hover:text-mist-200'
-                    }`}
-                  >
-                    {color === 'All' ? (
-                      'All colors'
-                    ) : (
-                      <span className="flex items-center gap-1.5">
-                        <span
-                          className="size-2 rounded-full"
-                          style={{ backgroundColor: COLOR_HEX[color] }}
-                        />
-                        {color}
-                      </span>
-                    )}
-                  </button>
-                );
-              })}
+              {(['All', 'New', ...LEADER_COLORS] as ColorFilter[]).map(
+                (color) => {
+                  const active = colorFilter === color;
+                  return (
+                    <button
+                      key={color}
+                      type="button"
+                      onClick={() => setColorFilter(color)}
+                      className={`shrink-0 rounded-full border px-3 py-1.5 text-[11px] font-semibold transition ${
+                        active
+                          ? 'border-gold-400/50 bg-gold-400/12 text-gold-200'
+                          : 'border-white/10 bg-white/[0.03] text-mist-400 hover:border-white/20 hover:text-mist-200'
+                      }`}
+                    >
+                      {color === 'All' ? (
+                        'All colors'
+                      ) : color === 'New' ? (
+                        <span className="flex items-center gap-1.5">
+                          <Sparkles className="size-3 text-gold-300" />
+                          New &amp; revealed
+                          <span className="text-[10px] opacity-70 tabular-nums">
+                            {newLeaderCount}
+                          </span>
+                        </span>
+                      ) : (
+                        <span className="flex items-center gap-1.5">
+                          <span
+                            className="size-2 rounded-full"
+                            style={{ backgroundColor: COLOR_HEX[color] }}
+                          />
+                          {color}
+                        </span>
+                      )}
+                    </button>
+                  );
+                },
+              )}
             </div>
 
-            {!query && recentIds.length > 0 ? (
+            {!query && colorFilter === 'All' && recentIds.length > 0 ? (
               <div>
                 <div className="mb-2 flex items-center justify-between">
                   <span className="section-title">Recent</span>
@@ -378,7 +412,11 @@ export function LeaderPicker({
             <div>
               <div className="mb-2 flex items-center justify-between">
                 <span className="section-title">
-                  {query || colorFilter !== 'All' ? 'Results' : 'All leaders'}
+                  {colorFilter === 'New'
+                    ? 'New & revealed leaders'
+                    : query || colorFilter !== 'All'
+                      ? 'Results'
+                      : 'All leaders'}
                 </span>
                 <span className="text-[10px] text-mist-600">
                   {filtered.length} leader{filtered.length === 1 ? '' : 's'}

@@ -23,8 +23,9 @@ import {
   summarize,
 } from '../lib/stats';
 import { formatPlacing, getPlacingTone, placingToneClass } from '../lib/placing';
+import { leaderGradient } from '../lib/leaders';
 import { EmptyState } from '../components/EmptyState';
-import { LeaderImage } from '../components/LeaderImage';
+import { ColorDots, LeaderImage } from '../components/LeaderImage';
 import { PageHeader } from '../components/PageHeader';
 import { RecordBar, ResultBadge } from '../components/ResultBadge';
 import { StatCard } from '../components/StatCard';
@@ -114,9 +115,15 @@ export function TournamentPage() {
 
       <section className="panel-raised relative overflow-hidden animate-rise-in">
         {leader ? (
-          <div className="pointer-events-none absolute -right-10 -top-16 h-[150%] w-2/3 opacity-[0.12] blur-2xl">
-            <LeaderImage leader={leader} className="h-full w-full" alt="" />
-          </div>
+          <>
+            <div
+              className="pointer-events-none absolute inset-x-0 top-0 h-[2px] opacity-85"
+              style={{ background: leaderGradient(leader.colors) }}
+            />
+            <div className="pointer-events-none absolute -right-10 -top-16 h-[150%] w-2/3 opacity-[0.14] blur-2xl">
+              <LeaderImage leader={leader} className="h-full w-full" alt="" />
+            </div>
+          </>
         ) : null}
 
         <div className="relative p-5 sm:p-6">
@@ -139,11 +146,17 @@ export function TournamentPage() {
                 ) : null}
               </div>
 
-              <h2 className="mt-2 break-words font-display text-2xl leading-none text-mist-100 sm:text-4xl">
+              <h2 className="mt-2 break-words text-2xl font-bold leading-tight tracking-tight text-mist-100 sm:text-3xl">
                 {leader?.name ?? 'Unknown leader'}
               </h2>
-              <p className="mt-1 text-xs text-mist-500">
-                {leader?.setCode ?? '—'} · {leader?.colors.join('/') ?? '—'}
+              <p className="mt-1.5 flex flex-wrap items-center gap-1.5 text-xs text-mist-400">
+                {leader ? <ColorDots colors={leader.colors} /> : null}
+                <span>{leader?.id ?? leader?.setCode ?? '—'}</span>
+                <span className="text-mist-600">·</span>
+                <span>{leader?.colors.join('/') ?? '—'}</span>
+                {leader?.revealed ? (
+                  <span className="badge-revealed">Revealed</span>
+                ) : null}
               </p>
 
               <div className="mt-4 flex flex-wrap items-center gap-2">
@@ -217,7 +230,7 @@ export function TournamentPage() {
       <section className="mt-8">
         <div className="mb-3 flex items-end justify-between gap-3">
           <div>
-            <h2 className="font-display text-2xl text-mist-100">Rounds</h2>
+            <h2 className="text-xl font-semibold tracking-tight text-mist-100">Rounds</h2>
             <p className="mt-0.5 text-xs text-mist-500">
               Tap a round to edit it.
             </p>
@@ -236,7 +249,7 @@ export function TournamentPage() {
             <div className="mb-3 flex size-12 items-center justify-center rounded-2xl border border-dashed border-white/15 bg-white/[0.03] text-mist-500">
               <Dices className="size-5" />
             </div>
-            <h3 className="font-display text-xl text-mist-100">No rounds yet</h3>
+            <h3 className="text-lg font-semibold tracking-tight text-mist-100">No rounds yet</h3>
             <p className="mt-1 max-w-sm text-sm text-mist-400">
               Log the first match: opponent’s leader, dice, turn order, and the
               game score.
@@ -266,7 +279,7 @@ export function TournamentPage() {
                     <span className="text-[8px] font-bold uppercase tracking-[0.12em] text-mist-600">
                       Rnd
                     </span>
-                    <span className="font-display text-xl leading-none text-mist-200">
+                    <span className="text-base font-bold leading-none tabular-nums text-mist-200">
                       {match.round}
                     </span>
                   </div>
@@ -324,7 +337,7 @@ export function TournamentPage() {
                     </div>
 
                     <div className="shrink-0 text-right">
-                      <div className="font-display text-2xl leading-none text-mist-100 tabular-nums">
+                      <div className="text-xl font-bold leading-none tracking-tight text-mist-100 tabular-nums">
                         {isBye
                           ? '—'
                           : `${match.myGameWins}–${match.opponentGameWins}`}

@@ -17,6 +17,7 @@ type ApiCard = {
   set_name: string;
   set_id: string;
   card_image: string | null;
+  revealed?: boolean;
 };
 
 type Leader = {
@@ -27,6 +28,7 @@ type Leader = {
   setName: string;
   setCode: string;
   imageUrl: string;
+  revealed?: boolean;
 };
 
 const SET_SOURCES = [
@@ -37,10 +39,12 @@ const SET_SOURCES = [
 const PROMO_SOURCE = 'https://optcgapi.com/api/allPromos/';
 
 /**
- * Promo leaders that the API's promo feed does not cover yet. Kept here so the
- * bundled list stays complete until the upstream data catches up.
+ * Leaders not yet indexed by optcgapi.com: promo exclusives, recently released
+ * set leaders missing from the upstream feed, and officially revealed upcoming
+ * leaders. Empty `card_image` gives these a lower quality score so upstream
+ * rows automatically take over once optcgapi.com catches up.
  */
-const EXTRA_PROMOS: ApiCard[] = [
+const SUPPLEMENTAL_LEADERS: ApiCard[] = [
   {
     card_set_id: 'P-122',
     card_name: 'Ace & Sabo & Luffy',
@@ -49,6 +53,65 @@ const EXTRA_PROMOS: ApiCard[] = [
     set_name: 'One Piece Promotion Cards',
     set_id: 'P',
     card_image: '',
+  },
+  // OP-18: The Dominance of God (released Nov 2026; missing from optcgapi feed)
+  {
+    card_set_id: 'OP18-021',
+    card_name: 'Franky',
+    card_color: 'Green Purple',
+    card_type: 'Leader',
+    set_name: 'The Dominance of God',
+    set_id: 'OP-18',
+    card_image: '',
+  },
+  {
+    card_set_id: 'OP18-060',
+    card_name: 'Saint Gunko',
+    card_color: 'Purple Black',
+    card_type: 'Leader',
+    set_name: 'The Dominance of God',
+    set_id: 'OP-18',
+    card_image: '',
+  },
+  {
+    card_set_id: 'OP18-079',
+    card_name: 'Spandam',
+    card_color: 'Black Yellow',
+    card_type: 'Leader',
+    set_name: 'The Dominance of God',
+    set_id: 'OP-18',
+    card_image: '',
+  },
+  // Officially revealed upcoming leaders
+  {
+    card_set_id: 'ST37-001',
+    card_name: 'Monkey.D.Luffy',
+    card_color: 'Red Blue',
+    card_type: 'Leader',
+    set_name: 'Starter Deck 37: The Desert Princess and the Pirates',
+    set_id: 'ST-37',
+    card_image: '',
+    revealed: true,
+  },
+  {
+    card_set_id: 'ST38-001',
+    card_name: 'Mr. 0 (Crocodile)',
+    card_color: 'Blue Black',
+    card_type: 'Leader',
+    set_name: 'Starter Deck 38: Baroque Works',
+    set_id: 'ST-38',
+    card_image: '',
+    revealed: true,
+  },
+  {
+    card_set_id: 'EB06-001',
+    card_name: 'Monkey.D.Luffy',
+    card_color: 'Red Black',
+    card_type: 'Leader',
+    set_name: 'Extra Booster: East Blue',
+    set_id: 'EB-06',
+    card_image: '',
+    revealed: true,
   },
 ];
 
@@ -59,14 +122,18 @@ const EXTRA_PROMOS: ApiCard[] = [
 const EXCLUDED_LEADER_IDS = new Set(['P-700', 'P-800', 'P-900', 'P-999']);
 
 /**
- * Limitless has no art for P-122, so its art is bundled locally (the original
- * source blocks cross-origin hotlinking).
+ * Leaders whose art is not on the Limitless CDN yet (or blocks hotlinking) are
+ * bundled locally under public/leaders/.
  */
 const ART_OVERRIDES: Record<string, string> = {
   'P-122': 'leaders/P-122.webp',
+  'ST37-001': 'leaders/ST37-001.webp',
+  'ST38-001': 'leaders/ST38-001.webp',
+  'EB06-001': 'leaders/EB06-001.webp',
 };
 
-const COLORS = ['Red', 'Blue', 'Green', 'Purple', 'Yellow', 'Black'];
+// Canonical One Piece TCG color wheel order (matches printed dual-color cards).
+const COLORS = ['Red', 'Green', 'Blue', 'Purple', 'Black', 'Yellow'];
 
 async function fetchCards(url: string): Promise<ApiCard[]> {
   const response = await fetch(url);
@@ -80,8 +147,10 @@ function stripDecorations(raw: string): string {
   let name = raw.trim();
 
   // Remove trailing parenthetical markers such as "(001)", "(Alternate Art)",
-  // "(OP10 Release Event)" or "(Sealed Battle 2023 Vol. 1)".
+  // "(OP10 Release Event)" or "(Heroine Leader)", while preserving genuine
+  // character aliases like "Mr. 0 (Crocodile)".
   for (let i = 0; i < 4; i += 1) {
+    if (/\(Crocodile\)\s*$/i.test(name)) break;
     const next = name.replace(/\s*\([^()]*\)\s*$/, '');
     if (next === name) break;
     name = next;
@@ -91,8 +160,13 @@ function stripDecorations(raw: string): string {
   // "Roronoa Zoro - OP01-001" or "Nami - P-117".
   name = name.replace(/\s+-\s+[A-Z]{1,4}\d{0,2}(?:-\d{3})?\s*$/i, '');
 
-  // Normalise dots used as name separators: "Monkey.D.Luffy" -> "Monkey D. Luffy".
+  // Normalise dots used as name separators: "Monkey.D.Luffy" -> "Monkey D. Luffy",
+  // while keeping honorifics like "Ms. All Sunday" and "Mr. 0".
   name = name.replace(/\./g, (_dot, offset: number, whole: string) => {
+    const before = whole.slice(0, offset);
+    if (/(?:^|\s)(?:Mr|Ms|Mrs|Dr|St)$/i.test(before)) {
+      return '. ';
+    }
     const previous = whole[offset - 1] ?? '';
     const beforePrevious = whole[offset - 2] ?? '';
     const isInitial = /[A-Z]/.test(previous) && !/[A-Za-z]/.test(beforePrevious);
@@ -119,16 +193,19 @@ function qualityScore(card: ApiCard): number {
 }
 
 function toLeader(card: ApiCard): Leader {
-  const colors = card.card_color
-    .split(/\s+/)
+  const rawColors = card.card_color
+    .split(/[\s/]+/)
     .map((color) => color.trim())
     .filter((color) => COLORS.includes(color));
+  const colors = [...new Set(rawColors)].sort(
+    (a, b) => COLORS.indexOf(a) - COLORS.indexOf(b),
+  );
 
   const prefix = card.card_set_id.split('-')[0] ?? card.set_id;
   const isPromo = prefix === 'P';
 
   // Promo ids share a single "P" set, so expose the full card id in the picker
-  // to keep e.g. the all-color Luffy promos distinguishable.
+  // to keep e.g. promo leaders distinguishable.
   const setCode = isPromo ? card.card_set_id : prefix;
   const imageUrl =
     ART_OVERRIDES[card.card_set_id] ??
@@ -142,6 +219,7 @@ function toLeader(card: ApiCard): Leader {
     setName: card.set_name,
     setCode,
     imageUrl,
+    ...(card.revealed ? { revealed: true } : {}),
   };
 }
 
@@ -154,7 +232,7 @@ const promoLeaders = (await fetchCards(PROMO_SOURCE)).filter(
   (card) => card.card_type === 'Leader' && !setCardIds.has(card.card_set_id),
 );
 
-const cards = [...setCards, ...promoLeaders, ...EXTRA_PROMOS].filter(
+const cards = [...setCards, ...promoLeaders, ...SUPPLEMENTAL_LEADERS].filter(
   (card) =>
     card.card_type === 'Leader' && !EXCLUDED_LEADER_IDS.has(card.card_set_id),
 );
@@ -174,7 +252,7 @@ const leaders = [...bestById.values()]
 const payload = {
   generatedAt: new Date().toISOString(),
   source:
-    'optcgapi.com (card data) + limitlesstcg CDN (art) + bundled P-122 art',
+    'optcgapi.com + Bandai official reveals (card data) + limitlesstcg CDN & bundled local art',
   count: leaders.length,
   leaders,
 };

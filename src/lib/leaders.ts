@@ -42,16 +42,24 @@ export function normalizeSearch(value: string): string {
     .trim();
 }
 
+export const LATEST_SET_CODES = new Set(['OP18', 'EB05', 'ST37', 'ST38', 'EB06']);
+
+export function isNewLeader(leader: Leader): boolean {
+  return Boolean(leader.revealed || LATEST_SET_CODES.has(leader.setCode));
+}
+
 export function leaderMatchesQuery(leader: Leader, query: string): boolean {
   const normalized = normalizeSearch(query);
   if (!normalized) return true;
 
   const haystack = normalizeSearch(
     [
+      leader.id,
       leader.name,
       leader.setCode,
       leader.setName,
       ...leader.colors,
+      leader.revealed ? 'revealed upcoming new' : '',
     ].join(' '),
   );
 

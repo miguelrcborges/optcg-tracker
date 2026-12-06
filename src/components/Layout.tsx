@@ -3,12 +3,12 @@ import { Link, NavLink, Outlet } from 'react-router-dom';
 import {
   AlertTriangle,
   BarChart3,
-  Compass,
   Database,
   Trophy,
   X,
 } from 'lucide-react';
 import { useData } from '../context/DataContext';
+import { BrandMark } from './BrandMark';
 
 const NAV_ITEMS = [
   { to: '/', label: 'Tournaments', icon: Trophy, end: true },
@@ -17,10 +17,10 @@ const NAV_ITEMS = [
 ];
 
 function navClass({ isActive }: { isActive: boolean }): string {
-  return `flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium transition ${
+  return `flex items-center gap-2 rounded-xl border px-3.5 py-2 text-sm font-medium transition ${
     isActive
-      ? 'bg-white/[0.06] text-gold-300'
-      : 'text-mist-400 hover:bg-white/[0.04] hover:text-mist-100'
+      ? 'border-gold-400/30 bg-gold-400/[0.09] text-gold-200 shadow-[inset_0_1px_0_rgba(244,213,141,0.18)]'
+      : 'border-transparent text-mist-400 hover:bg-white/[0.05] hover:text-mist-100'
   }`;
 }
 
@@ -81,23 +81,21 @@ export function Layout() {
         Skip to content
       </a>
 
-      <header className="sticky top-0 z-40 border-b border-white/[0.06] bg-ink-950/80 backdrop-blur-xl">
+      <header className="sticky top-0 z-40 border-b border-gold-400/[0.1] bg-ink-950/82 backdrop-blur-xl">
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
-          <Link to="/" className="group flex items-center gap-2.5">
-            <span className="flex size-9 items-center justify-center rounded-xl border border-gold-400/25 bg-gold-400/10 text-gold-300 transition group-hover:border-gold-400/45 group-hover:bg-gold-400/15">
-              <Compass className="size-5" />
-            </span>
+          <Link to="/" className="group flex items-center gap-3">
+            <BrandMark className="size-9 shrink-0 rounded-xl shadow-[0_8px_22px_-8px_rgba(231,183,95,0.45)] transition duration-200 group-hover:scale-[1.04]" />
             <span className="leading-none">
-              <span className="block font-display text-xl tracking-wide text-mist-100">
+              <span className="block font-display text-[1.35rem] tracking-wide text-mist-100 transition group-hover:text-gold-200">
                 Grand Line Ledger
               </span>
-              <span className="mt-0.5 block text-[9px] font-semibold uppercase tracking-[0.22em] text-mist-500">
+              <span className="mt-0.5 block text-[9px] font-semibold uppercase tracking-[0.22em] text-gold-400/75">
                 One Piece TCG · Match Log
               </span>
             </span>
           </Link>
 
-          <nav className="hidden items-center gap-1 sm:flex" aria-label="Main">
+          <nav className="hidden items-center gap-1.5 sm:flex" aria-label="Main">
             {NAV_ITEMS.map((item) => (
               <NavLink key={item.to} to={item.to} end={item.end} className={navClass}>
                 <item.icon className="size-4" />
@@ -116,8 +114,9 @@ export function Layout() {
         <Outlet />
       </main>
 
-      <footer className="mx-auto hidden max-w-6xl px-6 pb-8 text-[11px] text-mist-600 sm:block">
-        Grand Line Ledger · Local-first, no account. Back up from the Data tab.
+      <footer className="mx-auto hidden max-w-6xl items-center justify-between border-t border-white/[0.05] px-6 py-6 text-[11px] text-mist-600 sm:flex">
+        <span>Grand Line Ledger · Local-first OPTCG tournament log.</span>
+        <span>Stored in this browser · Export backups from Data.</span>
       </footer>
 
       <nav

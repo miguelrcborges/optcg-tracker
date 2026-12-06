@@ -12,6 +12,7 @@ export const leaderSchema = z.object({
   setCode: z.string().default(''),
   imageUrl: z.string().default(''),
   custom: z.boolean().optional(),
+  revealed: z.boolean().optional(),
 });
 
 const optionalPositiveInt = z.preprocess((value) => {

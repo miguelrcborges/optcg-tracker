@@ -64,7 +64,7 @@ function ScoreStepper({
         >
           <Minus className="size-4" />
         </button>
-        <span className="font-display text-4xl leading-none text-mist-100 tabular-nums">
+        <span className="text-3xl font-bold leading-none tracking-tight text-mist-100 tabular-nums">
           {value}
         </span>
         <button

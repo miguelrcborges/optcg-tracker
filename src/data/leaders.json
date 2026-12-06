@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-10-27T20:31:08.754Z",
-  "source": "optcgapi.com (card data) + limitlesstcg CDN (art) + bundled P-122 art",
-  "count": 144,
+  "generatedAt": "2026-12-06T21:12:31.890Z",
+  "source": "optcgapi.com + Bandai official reveals (card data) + limitlesstcg CDN & bundled local art",
+  "count": 154,
   "leaders": [
     {
       "id": "ST22-001",
@@ -68,7 +68,7 @@
         "Yellow"
       ],
       "setId": "OP14-EB04",
-      "setName": "The Azure Sea's Seven",
+      "setName": "The Azure Seas Seven",
       "setCode": "OP14",
       "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/OP14/OP14-041_EN.webp"
     },
@@ -80,7 +80,7 @@
         "Black"
       ],
       "setId": "OP15-EB04",
-      "setName": "Adventure on Kami's Island",
+      "setName": "Adventure on Kamis Island",
       "setCode": "OP15",
       "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/OP15/OP15-022_EN.webp"
     },
@@ -110,8 +110,8 @@
       "id": "OP10-002",
       "name": "Caesar Clown",
       "colors": [
-        "Blue",
-        "Red"
+        "Red",
+        "Blue"
       ],
       "setId": "OP-10",
       "setName": "Royal Blood",
@@ -155,8 +155,8 @@
       "id": "OP03-077",
       "name": "Charlotte Linlin",
       "colors": [
-        "Yellow",
-        "Black"
+        "Black",
+        "Yellow"
       ],
       "setId": "OP-03",
       "setName": "Pillars of Strength",
@@ -170,7 +170,7 @@
         "Yellow"
       ],
       "setId": "OP-17",
-      "setName": "The World's Strongest Warriors",
+      "setName": "The Worlds Strongest Warriors",
       "setCode": "OP17",
       "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/OP17/OP17-099_EN.webp"
     },
@@ -228,7 +228,7 @@
         "Black"
       ],
       "setId": "OP14-EB04",
-      "setName": "The Azure Sea's Seven",
+      "setName": "The Azure Seas Seven",
       "setCode": "OP14",
       "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/OP14/OP14-079_EN.webp"
     },
@@ -273,7 +273,7 @@
         "Purple"
       ],
       "setId": "OP14-EB04",
-      "setName": "The Azure Sea's Seven",
+      "setName": "The Azure Seas Seven",
       "setCode": "OP14",
       "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/OP14/OP14-060_EN.webp"
     },
@@ -281,8 +281,8 @@
       "id": "OP05-022",
       "name": "Donquixote Rosinante",
       "colors": [
-        "Blue",
-        "Green"
+        "Green",
+        "Blue"
       ],
       "setId": "OP-05",
       "setName": "Awakening of the New Era",
@@ -308,7 +308,7 @@
         "Green"
       ],
       "setId": "OP14-EB04",
-      "setName": "The Azure Sea's Seven",
+      "setName": "The Azure Seas Seven",
       "setCode": "OP14",
       "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/OP14/OP14-020_EN.webp"
     },
@@ -330,7 +330,7 @@
         "Red"
       ],
       "setId": "OP-17",
-      "setName": "The World's Strongest Warriors",
+      "setName": "The Worlds Strongest Warriors",
       "setCode": "OP17",
       "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/OP17/OP17-001_EN.webp"
     },
@@ -363,7 +363,7 @@
         "Purple"
       ],
       "setId": "OP15-EB04",
-      "setName": "Adventure on Kami's Island",
+      "setName": "Adventure on Kamis Island",
       "setCode": "OP15",
       "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/OP15/OP15-058_EN.webp"
     },
@@ -393,8 +393,8 @@
       "id": "ST10-003",
       "name": "Eustass \"Captain\" Kid",
       "colors": [
-        "Purple",
-        "Red"
+        "Red",
+        "Purple"
       ],
       "setId": "ST-10",
       "setName": "Ultra Deck: The Three Captains",
@@ -411,6 +411,18 @@
       "setName": "500 Years in the Future",
       "setCode": "OP07",
       "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/OP07/OP07-059_EN.webp"
+    },
+    {
+      "id": "OP18-021",
+      "name": "Franky",
+      "colors": [
+        "Green",
+        "Purple"
+      ],
+      "setId": "OP-18",
+      "setName": "The Dominance of God",
+      "setCode": "OP18",
+      "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/OP18/OP18-021_EN.webp"
     },
     {
       "id": "OP06-080",
@@ -431,7 +443,7 @@
         "Yellow"
       ],
       "setId": "OP14-EB04",
-      "setName": "The Azure Sea's Seven",
+      "setName": "The Azure Seas Seven",
       "setCode": "OP14",
       "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/OP14/OP14-080_EN.webp"
     },
@@ -439,8 +451,8 @@
       "id": "OP13-003",
       "name": "Gol D. Roger",
       "colors": [
-        "Purple",
-        "Red"
+        "Red",
+        "Purple"
       ],
       "setId": "OP-13",
       "setName": "Carrying On His Will",
@@ -512,7 +524,7 @@
         "Yellow"
       ],
       "setId": "OP15-EB04",
-      "setName": "Adventure on Kami's Island",
+      "setName": "Adventure on Kamis Island",
       "setCode": "EB04",
       "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/EB04/EB04-001_EN.webp"
     },
@@ -533,8 +545,8 @@
       "colors": [
         "Yellow"
       ],
-      "setId": "OP-13",
-      "setName": "Carrying On His Will",
+      "setId": "EB-05",
+      "setName": "Extra Booster: One Piece Heroines Edition Vol. 2",
       "setCode": "OP13",
       "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/OP13/OP13-100_EN.webp"
     },
@@ -556,7 +568,7 @@
         "Blue"
       ],
       "setId": "OP14-EB04",
-      "setName": "The Azure Sea's Seven",
+      "setName": "The Azure Seas Seven",
       "setCode": "OP14",
       "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/OP14/OP14-040_EN.webp"
     },
@@ -579,7 +591,7 @@
         "Purple"
       ],
       "setId": "OP-17",
-      "setName": "The World's Strongest Warriors",
+      "setName": "The Worlds Strongest Warriors",
       "setCode": "OP17",
       "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/OP17/OP17-058_EN.webp"
     },
@@ -604,6 +616,18 @@
       "setName": "Two Legends",
       "setCode": "OP08",
       "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/OP08/OP08-098_EN.webp"
+    },
+    {
+      "id": "OP18-001",
+      "name": "Karoo",
+      "colors": [
+        "Red",
+        "Blue"
+      ],
+      "setId": "OP-18",
+      "setName": "The Dominance of God",
+      "setCode": "OP18",
+      "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/OP18/OP18-001_EN.webp"
     },
     {
       "id": "OP02-025",
@@ -667,8 +691,8 @@
       "id": "EB01-001",
       "name": "Kouzuki Oden",
       "colors": [
-        "Green",
-        "Red"
+        "Red",
+        "Green"
       ],
       "setId": "EB-01",
       "setName": "Extra Booster: Memorial Collection",
@@ -690,11 +714,11 @@
       "id": "OP15-001",
       "name": "Krieg",
       "colors": [
-        "Green",
-        "Red"
+        "Red",
+        "Green"
       ],
       "setId": "OP15-EB04",
-      "setName": "Adventure on Kami's Island",
+      "setName": "Adventure on Kamis Island",
       "setCode": "OP15",
       "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/OP15/OP15-001_EN.webp"
     },
@@ -748,11 +772,11 @@
       "id": "OP15-002",
       "name": "Lucy",
       "colors": [
-        "Blue",
-        "Red"
+        "Red",
+        "Blue"
       ],
       "setId": "OP15-EB04",
-      "setName": "Adventure on Kami's Island",
+      "setName": "Adventure on Kamis Island",
       "setCode": "OP15",
       "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/OP15/OP15-002_EN.webp"
     },
@@ -760,8 +784,8 @@
       "id": "ST30-001",
       "name": "Luffy & Ace",
       "colors": [
-        "Green",
-        "Red"
+        "Red",
+        "Green"
       ],
       "setId": "ST-30",
       "setName": "Starter Deck EX: Luffy & Ace",
@@ -783,8 +807,8 @@
       "id": "OP08-002",
       "name": "Marco",
       "colors": [
-        "Blue",
-        "Red"
+        "Red",
+        "Blue"
       ],
       "setId": "OP-08",
       "setName": "Two Legends",
@@ -850,11 +874,24 @@
       "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/EB02/EB02-010_EN.webp"
     },
     {
+      "id": "EB06-001",
+      "name": "Monkey D. Luffy",
+      "colors": [
+        "Red",
+        "Black"
+      ],
+      "setId": "EB-06",
+      "setName": "Extra Booster: East Blue",
+      "setCode": "EB06",
+      "imageUrl": "leaders/EB06-001.webp",
+      "revealed": true
+    },
+    {
       "id": "OP01-003",
       "name": "Monkey D. Luffy",
       "colors": [
-        "Green",
-        "Red"
+        "Red",
+        "Green"
       ],
       "setId": "OP-01",
       "setName": "Romance Dawn",
@@ -900,8 +937,8 @@
       "id": "OP13-001",
       "name": "Monkey D. Luffy",
       "colors": [
-        "Green",
-        "Red"
+        "Red",
+        "Green"
       ],
       "setId": "OP-13",
       "setName": "Carrying On His Will",
@@ -915,7 +952,7 @@
         "Yellow"
       ],
       "setId": "OP15-EB04",
-      "setName": "Adventure on Kami's Island",
+      "setName": "Adventure on Kamis Island",
       "setCode": "OP15",
       "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/OP15/OP15-098_EN.webp"
     },
@@ -923,8 +960,8 @@
       "id": "OP16-022",
       "name": "Monkey D. Luffy",
       "colors": [
-        "Blue",
-        "Green"
+        "Green",
+        "Blue"
       ],
       "setId": "OP-16",
       "setName": "The Time of Battle",
@@ -938,9 +975,20 @@
         "Black"
       ],
       "setId": "OP-17",
-      "setName": "The World's Strongest Warriors",
+      "setName": "The Worlds Strongest Warriors",
       "setCode": "OP17",
       "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/OP17/OP17-079_EN.webp"
+    },
+    {
+      "id": "OP18-022",
+      "name": "Monkey D. Luffy",
+      "colors": [
+        "Green"
+      ],
+      "setId": "OP-18",
+      "setName": "The Dominance of God",
+      "setCode": "OP18",
+      "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/OP18/OP18-022_EN.webp"
     },
     {
       "id": "P-047",
@@ -979,8 +1027,8 @@
       "id": "ST10-002",
       "name": "Monkey D. Luffy",
       "colors": [
-        "Purple",
-        "Red"
+        "Red",
+        "Purple"
       ],
       "setId": "ST-10",
       "setName": "Ultra Deck: The Three Captains",
@@ -1032,6 +1080,43 @@
       "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST29/ST29-001_EN.webp"
     },
     {
+      "id": "ST37-001",
+      "name": "Monkey D. Luffy",
+      "colors": [
+        "Red",
+        "Blue"
+      ],
+      "setId": "ST-37",
+      "setName": "Starter Deck 37: The Desert Princess and the Pirates",
+      "setCode": "ST37",
+      "imageUrl": "leaders/ST37-001.webp",
+      "revealed": true
+    },
+    {
+      "id": "ST38-001",
+      "name": "Mr. 0 (Crocodile)",
+      "colors": [
+        "Blue",
+        "Black"
+      ],
+      "setId": "ST-38",
+      "setName": "Starter Deck 38: Baroque Works",
+      "setCode": "ST38",
+      "imageUrl": "leaders/ST38-001.webp",
+      "revealed": true
+    },
+    {
+      "id": "OP18-041",
+      "name": "Ms. All Sunday",
+      "colors": [
+        "Blue"
+      ],
+      "setId": "OP-18",
+      "setName": "The Dominance of God",
+      "setCode": "OP18",
+      "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/OP18/OP18-041_EN.webp"
+    },
+    {
       "id": "OP03-040",
       "name": "Nami",
       "colors": [
@@ -1069,8 +1154,8 @@
       "id": "EB03-001",
       "name": "Nefeltari Vivi",
       "colors": [
-        "Blue",
-        "Red"
+        "Red",
+        "Blue"
       ],
       "setId": "EB-03",
       "setName": "Extra Booster: One Piece Heroines Edition",
@@ -1081,13 +1166,25 @@
       "id": "OP04-001",
       "name": "Nefeltari Vivi",
       "colors": [
-        "Blue",
-        "Red"
+        "Red",
+        "Blue"
       ],
       "setId": "OP-04",
       "setName": "Kingdoms of Intrigue",
       "setCode": "OP04",
       "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/OP04/OP04-001_EN.webp"
+    },
+    {
+      "id": "EB05-010",
+      "name": "Nico Robin",
+      "colors": [
+        "Green",
+        "Yellow"
+      ],
+      "setId": "EB-05",
+      "setName": "Extra Booster: One Piece Heroines Edition Vol. 2",
+      "setCode": "EB05",
+      "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/EB05/EB05-010_EN.webp"
     },
     {
       "id": "OP09-062",
@@ -1128,8 +1225,8 @@
       "id": "OP13-002",
       "name": "Portgas D. Ace",
       "colors": [
-        "Blue",
-        "Red"
+        "Red",
+        "Blue"
       ],
       "setId": "OP-13",
       "setName": "Carrying On His Will",
@@ -1190,7 +1287,7 @@
         "Blue"
       ],
       "setId": "OP15-EB04",
-      "setName": "Adventure on Kami's Island",
+      "setName": "Adventure on Kamis Island",
       "setCode": "OP15",
       "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/OP15/OP15-039_EN.webp"
     },
@@ -1223,7 +1320,7 @@
         "Blue"
       ],
       "setId": "OP-17",
-      "setName": "The World's Strongest Warriors",
+      "setName": "The Worlds Strongest Warriors",
       "setCode": "OP17",
       "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/OP17/OP17-039_EN.webp"
     },
@@ -1253,8 +1350,8 @@
       "id": "ST12-001",
       "name": "Roronoa Zoro & Sanji",
       "colors": [
-        "Blue",
-        "Green"
+        "Green",
+        "Blue"
       ],
       "setId": "ST-12",
       "setName": "Starter Deck 12: Zoro and Sanji",
@@ -1298,6 +1395,18 @@
       "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/ST13/ST13-001_EN.webp"
     },
     {
+      "id": "OP18-060",
+      "name": "Saint Gunko",
+      "colors": [
+        "Purple",
+        "Black"
+      ],
+      "setId": "OP-18",
+      "setName": "The Dominance of God",
+      "setCode": "OP18",
+      "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/OP18/OP18-060_EN.webp"
+    },
+    {
       "id": "OP05-041",
       "name": "Sakazuki",
       "colors": [
@@ -1336,8 +1445,8 @@
       "id": "OP02-026",
       "name": "Sanji",
       "colors": [
-        "Blue",
-        "Green"
+        "Green",
+        "Blue"
       ],
       "setId": "OP-02",
       "setName": "Paramount War",
@@ -1396,7 +1505,7 @@
         "Green"
       ],
       "setId": "OP-17",
-      "setName": "The World's Strongest Warriors",
+      "setName": "The Worlds Strongest Warriors",
       "setCode": "OP17",
       "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/OP17/OP17-020_EN.webp"
     },
@@ -1449,8 +1558,8 @@
       "id": "OP10-001",
       "name": "Smoker",
       "colors": [
-        "Green",
-        "Red"
+        "Red",
+        "Green"
       ],
       "setId": "OP-10",
       "setName": "Royal Blood",
@@ -1458,11 +1567,23 @@
       "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/OP10/OP10-001_EN.webp"
     },
     {
+      "id": "OP18-079",
+      "name": "Spandam",
+      "colors": [
+        "Black",
+        "Yellow"
+      ],
+      "setId": "OP-18",
+      "setName": "The Dominance of God",
+      "setCode": "OP18",
+      "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/OP18/OP18-079_EN.webp"
+    },
+    {
       "id": "OP10-003",
       "name": "Sugar",
       "colors": [
-        "Purple",
-        "Red"
+        "Red",
+        "Purple"
       ],
       "setId": "OP-10",
       "setName": "Royal Blood",
@@ -1473,8 +1594,8 @@
       "id": "OP08-001",
       "name": "Tony Tony Chopper",
       "colors": [
-        "Green",
-        "Red"
+        "Red",
+        "Green"
       ],
       "setId": "OP-08",
       "setName": "Two Legends",
@@ -1485,8 +1606,8 @@
       "id": "OP01-002",
       "name": "Trafalgar Law",
       "colors": [
-        "Green",
-        "Red"
+        "Red",
+        "Green"
       ],
       "setId": "OP-01",
       "setName": "Romance Dawn",
@@ -1512,7 +1633,7 @@
         "Red"
       ],
       "setId": "OP14-EB04",
-      "setName": "The Azure Sea's Seven",
+      "setName": "The Azure Seas Seven",
       "setCode": "OP14",
       "imageUrl": "https://limitlesstcg.nyc3.cdn.digitaloceanspaces.com/one-piece/OP14/OP14-001_EN.webp"
     },
@@ -1520,8 +1641,8 @@
       "id": "P-086",
       "name": "Trafalgar Law",
       "colors": [
-        "Purple",
-        "Red"
+        "Red",
+        "Purple"
       ],
       "setId": "P",
       "setName": "One Piece Promotion Cards",
@@ -1532,8 +1653,8 @@
       "id": "ST10-001",
       "name": "Trafalgar Law",
       "colors": [
-        "Purple",
-        "Red"
+        "Red",
+        "Purple"
       ],
       "setId": "ST-10",
       "setName": "Ultra Deck: The Three Captains",
@@ -1556,8 +1677,8 @@
       "id": "OP06-001",
       "name": "Uta",
       "colors": [
-        "Purple",
-        "Red"
+        "Red",
+        "Purple"
       ],
       "setId": "OP-06",
       "setName": "Wings of the Captain",
