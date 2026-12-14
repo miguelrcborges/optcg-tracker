@@ -1,5 +1,6 @@
 import { chromium, type Page } from 'playwright';
 import { mkdir, readFile } from 'node:fs/promises';
+import { createConnection } from 'node:net';
 
 const BASE = 'http://127.0.0.1:4173/';
 const OUT = 'shots';
@@ -9,22 +10,36 @@ function assert(condition: unknown, message: string): asserts condition {
   if (!condition) throw new Error(`Assertion failed: ${message}`);
 }
 
-async function isServerUp(): Promise<boolean> {
-  try {
-    const res = await fetch(BASE);
-    return res.ok;
-  } catch {
-    return false;
-  }
+function isServerUp(): Promise<boolean> {
+  return new Promise((resolve) => {
+    const socket = createConnection({ host: '127.0.0.1', port: 4173 });
+    socket.once('connect', () => {
+      socket.destroy();
+      resolve(true);
+    });
+    socket.once('error', () => {
+      socket.destroy();
+      resolve(false);
+    });
+  });
 }
 
 let server: ReturnType<typeof Bun.spawn> | null = null;
 if (!(await isServerUp())) {
   server = Bun.spawn(
-    ['bun', 'run', 'preview', '--port', '4173', '--host', '127.0.0.1'],
+    [
+      process.execPath,
+      'node_modules/vite/bin/vite.js',
+      'preview',
+      '--port',
+      '4173',
+      '--host',
+      '127.0.0.1',
+      '--strictPort',
+    ],
     { stdout: 'ignore', stderr: 'ignore' },
   );
-  for (let attempt = 0; attempt < 40; attempt += 1) {
+  for (let attempt = 0; attempt < 80; attempt += 1) {
     if (await isServerUp()) break;
     await Bun.sleep(150);
   }
@@ -80,6 +95,7 @@ try {
   await page.getByLabel('Location').fill('Grand Line Games');
   await page.getByLabel('Final placing').fill('1');
   await page.getByLabel('Total players').fill('32');
+  await page.getByLabel('Event notes').fill('Swapped in 2x Red Roc for the mirror.');
   await page.getByRole('button', { name: /Choose a leader/i }).click();
   await page.getByRole('dialog').waitFor();
   await page.getByLabel('Search leaders').fill('Monkey D. Luffy');

@@ -115,6 +115,63 @@ function truncateText(
   return `${trimmed}…`;
 }
 
+export function wrapLines(
+  measure: (text: string) => number,
+  text: string,
+  maxWidth: number,
+  maxLines: number,
+): string[] {
+  const paragraphs = text
+    .trim()
+    .split(/\r?\n+/)
+    .map((p) => p.trim())
+    .filter(Boolean);
+  if (paragraphs.length === 0 || maxLines <= 0) return [];
+
+  const lines: string[] = [];
+  let overflowed = false;
+
+  for (let pIdx = 0; pIdx < paragraphs.length; pIdx += 1) {
+    const words = paragraphs[pIdx].split(/\s+/);
+    let current = '';
+
+    for (let wIdx = 0; wIdx < words.length; wIdx += 1) {
+      const word = words[wIdx];
+      const candidate = current ? `${current} ${word}` : word;
+      if (measure(candidate) <= maxWidth || !current) {
+        current = candidate;
+      } else {
+        lines.push(current);
+        current = word;
+        if (lines.length === maxLines) {
+          overflowed = true;
+          break;
+        }
+      }
+    }
+
+    if (overflowed) break;
+    if (current) {
+      lines.push(current);
+      if (lines.length === maxLines) {
+        if (pIdx < paragraphs.length - 1) overflowed = true;
+        break;
+      }
+    }
+  }
+
+  if (lines.length === 0) return [];
+  const lastIdx = lines.length - 1;
+  let last = lines[lastIdx];
+  if (overflowed || measure(last) > maxWidth) {
+    while (last.length > 1 && measure(`${last}…`) > maxWidth) {
+      last = last.slice(0, -1);
+    }
+    lines[lastIdx] = `${last.replace(/\s+$/, '')}…`;
+  }
+  return lines;
+}
+
 function drawLeaderCard(
   ctx: CanvasRenderingContext2D,
   leader: Leader | undefined,
@@ -311,26 +368,72 @@ export async function renderTournamentImage({
   );
   const imageMap = new Map<string, HTMLImageElement | null>(imageEntries);
 
-  // Layout geometry.
+  const canvas = document.createElement('canvas');
+  const ctx = canvas.getContext('2d');
+  if (!ctx) throw new Error('Canvas 2D context unavailable.');
+
+  // Layout geometry (measure wrapped notes first so canvas height fits tightly).
   const innerW = CARD_WIDTH - PAD * 2;
   const heroH = 152;
   const useTwoCols = ordered.length >= 4;
   const cols = useTwoCols ? 2 : 1;
   const colGap = 10;
   const rowGap = 8;
-  const roundH = 60;
-  const roundRows = ordered.length > 0 ? Math.ceil(ordered.length / cols) : 0;
-  const roundsTop = PAD + heroH + (ordered.length > 0 ? 18 : 0);
-  const roundsSectionH =
-    roundRows > 0 ? roundRows * roundH + (roundRows - 1) * rowGap : 0;
-  const footerH = 34;
-  const totalH = roundsTop + roundsSectionH + 16 + footerH;
+  const baseRoundH = 58;
+  const tileW = useTwoCols ? (innerW - colGap) / 2 : innerW;
 
-  const canvas = document.createElement('canvas');
+  const eventNotesText = tournament.notes?.trim() ?? '';
+  ctx.font = `500 11px ${FONT_SANS}`;
+  const eventNoteLines = eventNotesText
+    ? wrapLines((s) => ctx.measureText(s).width, eventNotesText, innerW - 30, 3)
+    : [];
+  const eventNotesLineH = 15;
+  const eventNotesH =
+    eventNoteLines.length > 0
+      ? 24 + eventNoteLines.length * eventNotesLineH + 10
+      : 0;
+  const eventNotesTop = PAD + heroH + 10;
+
+  const roundNoteMaxW = tileW - 28 - 14;
+  const roundNoteLineH = 14;
+  ctx.font = `400 10.5px ${FONT_SANS}`;
+  const roundNoteLinesList = ordered.map((match) => {
+    const text = match.notes?.trim() ?? '';
+    return text
+      ? wrapLines((s) => ctx.measureText(s).width, text, roundNoteMaxW, 2)
+      : [];
+  });
+
+  const roundRows = ordered.length > 0 ? Math.ceil(ordered.length / cols) : 0;
+  const rowHeights: number[] = [];
+  for (let row = 0; row < roundRows; row += 1) {
+    let maxH = baseRoundH;
+    for (let col = 0; col < cols; col += 1) {
+      const idx = row * cols + col;
+      if (idx >= ordered.length) continue;
+      const lines = roundNoteLinesList[idx];
+      if (lines.length > 0) {
+        maxH = Math.max(maxH, baseRoundH + 6 + lines.length * roundNoteLineH + 8);
+      }
+    }
+    rowHeights.push(maxH);
+  }
+
+  const rowTops: number[] = [];
+  const afterHeroBottom =
+    eventNotesH > 0 ? eventNotesTop + eventNotesH : PAD + heroH;
+  const roundsTop = afterHeroBottom + (ordered.length > 0 ? 14 : 0);
+  let cursorY = roundsTop;
+  for (let row = 0; row < roundRows; row += 1) {
+    rowTops.push(cursorY);
+    cursorY += rowHeights[row] + (row < roundRows - 1 ? rowGap : 0);
+  }
+  const roundsBottom = ordered.length > 0 ? cursorY : afterHeroBottom;
+  const footerH = 34;
+  const totalH = roundsBottom + 16 + footerH;
+
   canvas.width = CARD_WIDTH * SCALE;
   canvas.height = totalH * SCALE;
-  const ctx = canvas.getContext('2d');
-  if (!ctx) throw new Error('Canvas 2D context unavailable.');
   ctx.scale(SCALE, SCALE);
 
   // 1. Background & nautical atmosphere.
@@ -567,8 +670,34 @@ export async function renderTournamentImage({
     ctx.fillText(formatPercent(split.rec.matchWinRate), sx + sRecW + 5, heroY + 131);
   });
 
+  // 2b. Optional event notes strip.
+  if (eventNoteLines.length > 0) {
+    ctx.save();
+    roundRectPath(ctx, PAD, eventNotesTop, innerW, eventNotesH, 12);
+    ctx.fillStyle = 'rgba(13, 21, 36, 0.78)';
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(255, 255, 255, 0.08)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+    ctx.clip();
+    ctx.fillStyle = 'rgba(231, 183, 95, 0.65)';
+    ctx.fillRect(PAD, eventNotesTop, 3, eventNotesH);
+    ctx.restore();
+
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'alphabetic';
+    ctx.fillStyle = 'rgba(231, 183, 95, 0.8)';
+    ctx.font = `600 9px ${FONT_SANS}`;
+    ctx.fillText('EVENT NOTES', PAD + 14, eventNotesTop + 17);
+
+    ctx.fillStyle = '#b9c4d6';
+    ctx.font = `500 11px ${FONT_SANS}`;
+    eventNoteLines.forEach((line, i) => {
+      ctx.fillText(line, PAD + 14, eventNotesTop + 34 + i * eventNotesLineH);
+    });
+  }
+
   // 3. Compact rounds grid.
-  const tileW = useTwoCols ? (innerW - colGap) / 2 : innerW;
   const thumbW = 33;
   const thumbH = thumbW / CARD_RATIO; // ~46px
 
@@ -576,7 +705,10 @@ export async function renderTournamentImage({
     const col = idx % cols;
     const row = Math.floor(idx / cols);
     const tx = PAD + col * (tileW + colGap);
-    const ty = roundsTop + row * (roundH + rowGap);
+    const ty = rowTops[row];
+    const tileH = rowHeights[row];
+    const noteLines = roundNoteLinesList[idx];
+    const headerCenterY = ty + baseRoundH / 2;
     const isBye = Boolean(match.isBye);
     const result = getMatchResult(match);
     const isWin = result === 'win';
@@ -586,7 +718,7 @@ export async function renderTournamentImage({
 
     // Gradient tile surface — luminance-balanced against dark navy base.
     ctx.save();
-    roundRectPath(ctx, tx, ty, tileW, roundH, 12);
+    roundRectPath(ctx, tx, ty, tileW, tileH, 12);
     const grad = ctx.createLinearGradient(tx, ty, tx + tileW, ty);
     if (isBye) {
       grad.addColorStop(0, 'rgba(201, 154, 71, 0.14)');
@@ -617,7 +749,7 @@ export async function renderTournamentImage({
       : isWin
         ? 'rgba(88, 185, 138, 0.85)'
         : 'rgba(217, 93, 93, 0.85)';
-    ctx.fillRect(tx, ty, 3, roundH);
+    ctx.fillRect(tx, ty, 3, tileH);
     ctx.restore();
 
     // Round numeral.
@@ -625,11 +757,11 @@ export async function renderTournamentImage({
     ctx.font = `600 11px ${FONT_SANS}`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText(String(match.round), tx + 16, ty + roundH / 2);
+    ctx.fillText(String(match.round), tx + 16, headerCenterY);
 
     // Card thumbnail or Bye marker.
     const cardX = tx + 28;
-    const cardY = ty + (roundH - thumbH) / 2;
+    const cardY = ty + (baseRoundH - thumbH) / 2;
     if (isBye) {
       ctx.save();
       roundRectPath(ctx, cardX, cardY, thumbW, thumbH, 2.5);
@@ -670,18 +802,18 @@ export async function renderTournamentImage({
     ctx.fillText(
       isBye ? 'BYE' : `${match.myGameWins}–${match.opponentGameWins}`,
       scoreX,
-      ty + roundH / 2,
+      headerCenterY,
     );
 
     if (!isBye) {
-      drawDiceGlyph(ctx, diceCenterX, ty + roundH / 2, match.diceWinner === 'me');
+      drawDiceGlyph(ctx, diceCenterX, headerCenterY, match.diceWinner === 'me');
       ctx.textAlign = 'center';
       ctx.fillStyle = '#b9c4d6';
       ctx.font = `500 11px ${FONT_SANS}`;
       ctx.fillText(
         match.firstPlayer === 'me' ? '1st' : '2nd',
         turnCenterX,
-        ty + roundH / 2,
+        headerCenterY,
       );
     }
 
@@ -703,13 +835,28 @@ export async function renderTournamentImage({
     ctx.fillText(
       truncateText(ctx, isBye ? 'Bye' : opponent?.name ?? 'Unknown leader', nameMaxW),
       nameX,
-      subtext ? ty + roundH / 2 - 8 : ty + roundH / 2,
+      subtext ? headerCenterY - 8 : headerCenterY,
     );
 
     if (subtext) {
       ctx.fillStyle = '#7e8ba3';
       ctx.font = `500 10.5px ${FONT_SANS}`;
-      ctx.fillText(truncateText(ctx, subtext, nameMaxW), nameX, ty + roundH / 2 + 9);
+      ctx.fillText(truncateText(ctx, subtext, nameMaxW), nameX, headerCenterY + 9);
+    }
+
+    // Optional per-round notes below the top row.
+    if (noteLines.length > 0) {
+      const noteTop = ty + baseRoundH;
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.06)';
+      ctx.fillRect(cardX, noteTop, tileW - 28 - 14, 1);
+
+      ctx.textAlign = 'left';
+      ctx.textBaseline = 'alphabetic';
+      ctx.fillStyle = '#98a5bb';
+      ctx.font = `400 10.5px ${FONT_SANS}`;
+      noteLines.forEach((line, i) => {
+        ctx.fillText(line, cardX, noteTop + 15 + i * roundNoteLineH);
+      });
     }
   });
 
